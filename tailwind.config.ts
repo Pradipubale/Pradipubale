@@ -12,8 +12,17 @@ export default {
         "2xl": "1400px",
       },
     },
+    fontFamily: {
+      display: ["Syne", "sans-serif"],
+      body: ["Inter", "sans-serif"],
+    },
     extend: {
       colors: {
+        void: "hsl(var(--void))",
+        stark: "hsl(var(--stark))",
+        acid: "hsl(var(--acid))",
+        ghost: "hsl(var(--ghost))",
+        smoke: "hsl(var(--smoke))",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
