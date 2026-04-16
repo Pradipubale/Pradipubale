@@ -2,32 +2,17 @@ import { motion } from "framer-motion";
 
 const experiences = [
   {
-    role: "Senior Full Stack Developer",
-    company: "Tech Innovations Inc.",
-    period: "2022 — Present",
-    description:
-      "Leading development of enterprise-grade applications serving 100K+ users. Architected microservices infrastructure, mentored junior developers, and reduced deployment times by 60%.",
-  },
-  {
-    role: "Full Stack Developer",
-    company: "Digital Solutions Agency",
-    period: "2020 — 2022",
-    description:
-      "Built custom web applications for diverse clients including e-commerce, SaaS, and healthcare platforms. Implemented CI/CD pipelines and automated testing strategies.",
-  },
-  {
-    role: "Frontend Developer",
-    company: "Creative Web Studio",
-    period: "2018 — 2020",
-    description:
-      "Developed responsive, accessible interfaces for high-traffic websites. Collaborated with designers to translate Figma designs into pixel-perfect, performant code.",
-  },
-  {
-    role: "Junior Developer Intern",
-    company: "StartUp Hub",
-    period: "2017 — 2018",
-    description:
-      "Contributed to the development of an MVP for a fintech startup. Gained hands-on experience with agile workflows, version control, and code reviews.",
+    role: "Software Developer Intern",
+    company: "Fivopay, Pune",
+    period: "2026",
+    techStack: "React.js, Node.js, Express.js, MongoDB, PostgreSQL",
+    points: [
+      "Worked on production-level web and mobile applications for order, delivery, and inventory management.",
+      "Built responsive frontend interfaces using React.js for seamless cross-device experience.",
+      "Developed scalable backend APIs using Node.js and Express.js.",
+      "Implemented real-time features and optimized database queries for performance.",
+      "Contributed to a live product used in real-world business operations.",
+    ],
   },
 ];
 
@@ -38,29 +23,69 @@ const ExperienceSection = () => {
         <div>
           <motion.h2
             className="font-display text-5xl md:text-7xl lg:text-8xl leading-none uppercase tracking-tighter lg:sticky lg:top-24"
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
+            initial={{ opacity: 0, scale: 0.9 }}
+            whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
+            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           >
-            Work<br />Experience
+            Work<br />
+            <motion.span
+              initial={{ opacity: 0, x: -40 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.3, duration: 0.8 }}
+            >
+              Experience
+            </motion.span>
           </motion.h2>
         </div>
         <div className="flex flex-col gap-20 md:gap-28">
           {experiences.map((exp, i) => (
             <motion.div
               key={i}
-              className="flex flex-col gap-4"
-              initial={{ opacity: 0, y: 20 }}
+              className="flex flex-col gap-5"
+              initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: i * 0.1 }}
+              transition={{ delay: i * 0.15, duration: 0.7 }}
             >
               <div className="flex flex-col sm:flex-row justify-between items-start sm:items-baseline border-b-2 border-void pb-4 gap-2">
-                <h4 className="font-display text-xl md:text-2xl lg:text-3xl uppercase">{exp.role}</h4>
+                <motion.h4
+                  className="font-display text-xl md:text-2xl lg:text-3xl uppercase"
+                  whileHover={{ x: 10 }}
+                  transition={{ type: "spring", stiffness: 300 }}
+                >
+                  {exp.role}
+                </motion.h4>
                 <span className="font-mono text-sm shrink-0">{exp.period}</span>
               </div>
-              <p className="text-lg text-void/70">{exp.description}</p>
               <span className="text-sm uppercase tracking-widest font-bold">{exp.company}</span>
+              <motion.div
+                className="text-xs uppercase tracking-wider text-void/50 px-3 py-1.5 border border-void/20 w-fit"
+                whileHover={{ borderColor: "rgba(0,0,0,0.5)" }}
+              >
+                {exp.techStack}
+              </motion.div>
+              <ul className="space-y-3 mt-2">
+                {exp.points.map((point, j) => (
+                  <motion.li
+                    key={j}
+                    className="flex items-start gap-3 text-void/70"
+                    initial={{ opacity: 0, x: -20 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: 0.3 + j * 0.1 }}
+                  >
+                    <motion.span
+                      className="size-1.5 bg-void mt-2 shrink-0"
+                      whileInView={{ scale: [0, 1.5, 1] }}
+                      viewport={{ once: true }}
+                      transition={{ delay: 0.3 + j * 0.1 }}
+                    />
+                    <span className="text-base">{point}</span>
+                  </motion.li>
+                ))}
+              </ul>
             </motion.div>
           ))}
         </div>

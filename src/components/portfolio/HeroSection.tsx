@@ -1,49 +1,213 @@
-import { motion } from "framer-motion";
+import { motion, useMotionValue, useTransform, useSpring } from "framer-motion";
+import { useEffect, useState } from "react";
+
+const roles = ["MERN Stack Developer", "Full Stack Engineer", "React Developer", "Problem Solver"];
 
 const HeroSection = () => {
-  return (
-    <section className="min-h-screen flex flex-col justify-end p-8 md:p-12 lg:p-24 border-b border-ghost">
-      <motion.div
-        className="flex flex-col gap-8"
-        initial={{ opacity: 0, y: 40 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, ease: "easeOut" }}
-      >
-        <span className="text-acid font-medium tracking-[0.2em] uppercase text-sm">
-          Full Stack Developer &bull; Portfolio &copy; 2024
-        </span>
-        <h1 className="font-display text-[clamp(3rem,12vw,10rem)] leading-[0.85] tracking-tighter uppercase">
-          Your<br />Name
-        </h1>
-        <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-12">
-          <p className="max-w-[50ch] text-lg md:text-xl text-smoke leading-relaxed">
-            Passionate full-stack developer with expertise in building scalable web applications,
-            crafting intuitive user experiences, and solving complex problems with clean, efficient code.
-            Currently open to new opportunities.
-          </p>
-          <motion.div
-            className="size-24 md:size-32 rounded-full border border-ghost flex items-center justify-center shrink-0"
-            animate={{ rotate: 360 }}
-            transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-          >
-            <div className="size-2 bg-acid animate-pulse" />
-          </motion.div>
-        </div>
+  const [roleIndex, setRoleIndex] = useState(0);
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+  const springX = useSpring(mouseX, { stiffness: 50, damping: 20 });
+  const springY = useSpring(mouseY, { stiffness: 50, damping: 20 });
+  const rotateX = useTransform(springY, [-300, 300], [5, -5]);
+  const rotateY = useTransform(springX, [-300, 300], [-5, 5]);
 
-        <div className="flex flex-wrap gap-4 mt-4">
-          <a
-            href="#projects"
-            className="px-6 py-3 bg-acid text-void font-display font-bold text-sm uppercase tracking-wider hover:opacity-90 transition-opacity"
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setRoleIndex((prev) => (prev + 1) % roles.length);
+    }, 2500);
+    return () => clearInterval(interval);
+  }, []);
+
+  const handleMouseMove = (e: React.MouseEvent) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    mouseX.set(e.clientX - rect.left - rect.width / 2);
+    mouseY.set(e.clientY - rect.top - rect.height / 2);
+  };
+
+  const letterAnimation = {
+    hidden: { opacity: 0, y: 80, rotateX: -90 },
+    visible: (i: number) => ({
+      opacity: 1,
+      y: 0,
+      rotateX: 0,
+      transition: { delay: 0.5 + i * 0.04, duration: 0.8, ease: [0.16, 1, 0.3, 1] },
+    }),
+  };
+
+  const name = "PRADIP UBALE";
+
+  return (
+    <section
+      className="min-h-screen flex flex-col justify-center relative overflow-hidden"
+      onMouseMove={handleMouseMove}
+    >
+      {/* Animated grid background */}
+      <div className="absolute inset-0 opacity-[0.03]">
+        <div className="absolute inset-0" style={{
+          backgroundImage: "linear-gradient(hsl(var(--acid)) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--acid)) 1px, transparent 1px)",
+          backgroundSize: "60px 60px"
+        }} />
+      </div>
+
+      {/* Floating particles */}
+      {[...Array(6)].map((_, i) => (
+        <motion.div
+          key={i}
+          className="absolute size-1 bg-acid rounded-full"
+          style={{ left: `${15 + i * 15}%`, top: `${20 + (i % 3) * 25}%` }}
+          animate={{
+            y: [0, -30, 0],
+            opacity: [0.2, 0.8, 0.2],
+            scale: [1, 1.5, 1],
+          }}
+          transition={{ duration: 3 + i * 0.5, repeat: Infinity, delay: i * 0.4 }}
+        />
+      ))}
+
+      <div className="px-8 md:px-12 lg:px-24 relative z-10">
+        <motion.div
+          className="flex flex-col gap-6"
+          style={{ rotateX, rotateY, perspective: 1000 }}
+        >
+          {/* Status badge */}
+          <motion.div
+            className="flex items-center gap-3"
+            initial={{ opacity: 0, x: -30 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
           >
-            View Projects
-          </a>
-          <a
-            href="#contact"
-            className="px-6 py-3 border border-ghost text-foreground font-display font-bold text-sm uppercase tracking-wider hover:border-acid transition-colors"
+            <motion.div
+              className="size-2 bg-acid rounded-full"
+              animate={{ scale: [1, 1.5, 1], opacity: [1, 0.5, 1] }}
+              transition={{ duration: 2, repeat: Infinity }}
+            />
+            <span className="text-acid font-medium tracking-[0.3em] uppercase text-xs">
+              Open to Opportunities
+            </span>
+          </motion.div>
+
+          {/* Name with 3D letter animation */}
+          <h1 className="font-display text-[clamp(3rem,11vw,9rem)] leading-[0.85] tracking-tighter uppercase">
+            {name.split("").map((char, i) => (
+              <motion.span
+                key={i}
+                className="inline-block"
+                custom={i}
+                variants={letterAnimation}
+                initial="hidden"
+                animate="visible"
+                whileHover={{ scale: 1.2, color: "hsl(var(--acid))", transition: { duration: 0.15 } }}
+                style={{ cursor: "default" }}
+              >
+                {char === " " ? "\u00A0" : char}
+              </motion.span>
+            ))}
+          </h1>
+
+          {/* Animated role */}
+          <div className="h-10 overflow-hidden relative">
+            <motion.span
+              key={roleIndex}
+              className="font-display text-acid text-2xl md:text-3xl uppercase tracking-wider absolute"
+              initial={{ y: 40, opacity: 0, filter: "blur(8px)" }}
+              animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
+              exit={{ y: -40, opacity: 0, filter: "blur(8px)" }}
+              transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            >
+              {roles[roleIndex]}
+            </motion.span>
+          </div>
+
+          {/* Description */}
+          <motion.p
+            className="max-w-[55ch] text-lg md:text-xl text-smoke leading-relaxed"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 1.2, duration: 0.8 }}
           >
-            Get In Touch
-          </a>
-        </div>
+            Passionate MERN Stack Developer with hands-on experience building scalable 
+            full-stack applications. Skilled in real-time communication (WebRTC, Socket.io) 
+            and crafting responsive, intuitive user experiences.
+          </motion.p>
+
+          {/* CTA buttons with glow */}
+          <motion.div
+            className="flex flex-wrap gap-4 mt-6"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 1.5, duration: 0.8 }}
+          >
+            <motion.a
+              href="#projects"
+              className="group relative px-8 py-4 bg-acid text-void font-display font-bold text-sm uppercase tracking-wider overflow-hidden"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              <motion.div
+                className="absolute inset-0 bg-foreground"
+                initial={{ x: "-100%" }}
+                whileHover={{ x: 0 }}
+                transition={{ duration: 0.3 }}
+              />
+              <span className="relative z-10 group-hover:text-void">View Projects</span>
+            </motion.a>
+            <motion.a
+              href="#contact"
+              className="group relative px-8 py-4 border border-ghost text-foreground font-display font-bold text-sm uppercase tracking-wider overflow-hidden"
+              whileHover={{ scale: 1.05, borderColor: "hsl(var(--acid))" }}
+              whileTap={{ scale: 0.95 }}
+            >
+              <motion.div
+                className="absolute inset-0 bg-acid"
+                initial={{ y: "100%" }}
+                whileHover={{ y: 0 }}
+                transition={{ duration: 0.3 }}
+              />
+              <span className="relative z-10 group-hover:text-void">Get In Touch</span>
+            </motion.a>
+          </motion.div>
+
+          {/* Stats bar */}
+          <motion.div
+            className="flex flex-wrap gap-12 mt-12 pt-8 border-t border-ghost"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 1.8 }}
+          >
+            {[
+              { num: "4+", label: "Projects Built" },
+              { num: "1+", label: "Year Experience" },
+              { num: "6+", label: "Technologies" },
+            ].map((stat, i) => (
+              <motion.div
+                key={stat.label}
+                className="flex flex-col"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 2 + i * 0.15 }}
+              >
+                <span className="font-display text-4xl md:text-5xl text-acid">{stat.num}</span>
+                <span className="text-smoke text-xs uppercase tracking-widest mt-1">{stat.label}</span>
+              </motion.div>
+            ))}
+          </motion.div>
+        </motion.div>
+      </div>
+
+      {/* Scroll indicator */}
+      <motion.div
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 2.5 }}
+      >
+        <span className="text-smoke text-[10px] uppercase tracking-[0.3em]">Scroll</span>
+        <motion.div
+          className="w-px h-8 bg-acid"
+          animate={{ scaleY: [0, 1, 0], originY: 0 }}
+          transition={{ duration: 1.5, repeat: Infinity }}
+        />
       </motion.div>
     </section>
   );

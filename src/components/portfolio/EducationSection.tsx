@@ -2,25 +2,24 @@ import { motion } from "framer-motion";
 
 const education = [
   {
-    degree: "Master of Science in Computer Science",
-    school: "Stanford University",
-    period: "2016 — 2018",
-    details: "Specialized in Distributed Systems and Machine Learning. Thesis on real-time data processing architectures. GPA: 3.9/4.0",
-  },
-  {
-    degree: "Bachelor of Technology in Information Technology",
-    school: "Indian Institute of Technology",
-    period: "2012 — 2016",
-    details: "Dean's List all semesters. Led the university's coding club and organized annual hackathons with 500+ participants.",
+    degree: "B.E. in Artificial Intelligence & Data Science",
+    school: "Dr. D.Y. Patil Institute of Technology, Pune",
+    period: "2022 — 2026",
+    details: "CGPA: 7.80",
   },
 ];
 
-const certifications = [
-  "AWS Solutions Architect — Professional",
-  "Google Cloud Professional Developer",
-  "MongoDB Certified Developer",
-  "Certified Kubernetes Administrator",
-];
+const certifications = ["MERN Stack Development — Apna College (2024)"];
+
+const research = {
+  title: "Image Captioning using Deep Learning",
+  year: "2026",
+  points: [
+    "Published research on image captioning using CNN-LSTM architecture.",
+    "Generated meaningful captions from visual data using deep learning.",
+    "Improved contextual understanding and caption accuracy.",
+  ],
+};
 
 const EducationSection = () => {
   return (
@@ -32,13 +31,20 @@ const EducationSection = () => {
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
         >
-          Education & Certifications
+          Education & More
         </motion.h2>
 
-        <div className="grid lg:grid-cols-2 gap-16 lg:gap-24">
+        <div className="grid lg:grid-cols-3 gap-16 lg:gap-12">
           {/* Education */}
-          <div className="flex flex-col gap-12">
-            <h3 className="text-acid text-xs uppercase tracking-widest font-bold">Academic Background</h3>
+          <div className="flex flex-col gap-8">
+            <h3 className="text-acid text-xs uppercase tracking-widest font-bold flex items-center gap-3">
+              <motion.span
+                className="inline-block size-2 bg-acid"
+                animate={{ rotate: [0, 180, 360] }}
+                transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
+              />
+              Academic Background
+            </h3>
             {education.map((edu, i) => (
               <motion.div
                 key={i}
@@ -47,18 +53,32 @@ const EducationSection = () => {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.15 }}
+                whileHover={{ x: 5 }}
               >
                 <span className="font-mono text-sm text-smoke">{edu.period}</span>
-                <h4 className="font-display text-xl md:text-2xl uppercase">{edu.degree}</h4>
+                <h4 className="font-display text-lg md:text-xl uppercase leading-tight">{edu.degree}</h4>
                 <span className="text-acid text-sm font-semibold">{edu.school}</span>
-                <p className="text-smoke text-base">{edu.details}</p>
+                <motion.span
+                  className="text-smoke text-base font-display text-2xl"
+                  whileInView={{ scale: [0.8, 1.1, 1] }}
+                  viewport={{ once: true }}
+                >
+                  {edu.details}
+                </motion.span>
               </motion.div>
             ))}
           </div>
 
           {/* Certifications */}
           <div className="flex flex-col gap-8">
-            <h3 className="text-acid text-xs uppercase tracking-widest font-bold">Certifications</h3>
+            <h3 className="text-acid text-xs uppercase tracking-widest font-bold flex items-center gap-3">
+              <motion.span
+                className="inline-block size-2 bg-acid"
+                animate={{ scale: [1, 1.5, 1] }}
+                transition={{ duration: 2, repeat: Infinity }}
+              />
+              Certifications
+            </h3>
             {certifications.map((cert, i) => (
               <motion.div
                 key={i}
@@ -67,11 +87,54 @@ const EducationSection = () => {
                 whileInView={{ opacity: 1 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 }}
+                whileHover={{ x: 8, borderColor: "hsl(var(--acid))" }}
               >
-                <div className="size-3 bg-acid shrink-0" />
-                <span className="font-display text-lg uppercase">{cert}</span>
+                <motion.div
+                  className="size-3 bg-acid shrink-0"
+                  whileHover={{ rotate: 45, scale: 1.3 }}
+                />
+                <span className="font-display text-base uppercase">{cert}</span>
               </motion.div>
             ))}
+          </div>
+
+          {/* Research */}
+          <div className="flex flex-col gap-8">
+            <h3 className="text-acid text-xs uppercase tracking-widest font-bold flex items-center gap-3">
+              <motion.span
+                className="inline-block size-2 bg-acid rounded-full"
+                animate={{ opacity: [1, 0.3, 1] }}
+                transition={{ duration: 1.5, repeat: Infinity }}
+              />
+              Research Publication
+            </h3>
+            <motion.div
+              className="flex flex-col gap-4 p-6 border border-ghost hover:border-acid transition-colors"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              whileHover={{ scale: 1.02 }}
+            >
+              <div className="flex justify-between items-start">
+                <h4 className="font-display text-lg uppercase leading-tight">{research.title}</h4>
+                <span className="font-mono text-sm text-smoke shrink-0 ml-4">{research.year}</span>
+              </div>
+              <ul className="space-y-2">
+                {research.points.map((point, i) => (
+                  <motion.li
+                    key={i}
+                    className="text-smoke text-sm flex items-start gap-2"
+                    initial={{ opacity: 0 }}
+                    whileInView={{ opacity: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: 0.2 + i * 0.1 }}
+                  >
+                    <span className="text-acid mt-1">▸</span>
+                    {point}
+                  </motion.li>
+                ))}
+              </ul>
+            </motion.div>
           </div>
         </div>
       </div>
