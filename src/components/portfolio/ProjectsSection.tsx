@@ -18,7 +18,7 @@ const projects = [
     description:
       "Developed an AI-based platform for interview preparation with intuitive UI. Built optimized REST APIs for efficient processing and deployed backend on AWS.",
     tags: ["React.js", "Python", "AWS", "REST APIs"],
-    status: "BUILT",
+    
   },
   {
     num: "03",
@@ -27,7 +27,7 @@ const projects = [
     description:
       "Built multi-platform system including Customer, Delivery, Warehouse, and Admin apps. Implemented real-time synchronization, QR-based inventory tracking, and role-based access control.",
     tags: ["React", "React Native", "Node.js", "PostgreSQL"],
-    status: "PRODUCTION",
+    
   },
   {
     num: "04",
@@ -43,33 +43,44 @@ const projects = [
 const ProjectCard = ({ project, index }: { project: typeof projects[0]; index: number }) => {
   const [hovered, setHovered] = useState(false);
   const x = useMotionValue(0);
+  const y = useMotionValue(0);
   const springX = useSpring(x, { stiffness: 150, damping: 15 });
+  const springY = useSpring(y, { stiffness: 150, damping: 15 });
+  
   const arrowX = useTransform(springX, [-100, 100], [-5, 5]);
+  const rotateX = useTransform(springY, [-100, 100], [3, -3]);
+  const rotateY = useTransform(springX, [-500, 500], [-5, 5]);
 
-  return (
-    <motion.div
-      className="group border-t border-ghost last:border-b relative overflow-hidden"
-      initial={{ opacity: 0, x: -50 }}
-      whileInView={{ opacity: 1, x: 0 }}
-      viewport={{ once: true }}
-      transition={{ delay: index * 0.1, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      onMouseMove={(e) => {
-        const rect = e.currentTarget.getBoundingClientRect();
-        x.set(e.clientX - rect.left - rect.width / 2);
-      }}
-    >
+  const liveLinkMap: Record<string, string> = {
+    "InstaMeet": "https://callappfrontend.onrender.com/",
+    "Listify": "https://mejorproject-0ria.onrender.com/listings",
+  };
+  const projectUrl = liveLinkMap[project.title];
+
+  const outerClassName = "group border-t border-ghost last:border-b relative overflow-hidden block";
+  
+  const innerContent = (
+    <>
+      {/* Vercel-style Interactive Spotlight Overlay */}
+      <motion.div
+        className="pointer-events-none absolute -inset-px opacity-0 transition duration-300 group-hover:opacity-100"
+        style={{
+          background: useTransform(
+            () => `radial-gradient(600px circle at ${x.get()}px ${y.get()}px, hsl(var(--acid) / 0.08), transparent 40%)`
+          ),
+        }}
+      />
+
       {/* Animated highlight bar */}
       <motion.div
         className="absolute left-0 top-0 bottom-0 w-1 bg-acid"
         initial={{ scaleY: 0 }}
-        animate={{ scaleY: hovered ? 1 : 0 }}
+        animate={{ scaleY: hovered && projectUrl ? 1 : 0 }}
         transition={{ duration: 0.3 }}
         style={{ originY: 0 }}
       />
 
-      <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between px-8 md:px-12 lg:px-24 py-10 md:py-14 transition-colors hover:bg-acid/[0.03] cursor-pointer">
+      <div className={`flex flex-col lg:flex-row items-start lg:items-center justify-between px-8 md:px-12 lg:px-24 py-10 md:py-14 transition-colors ${projectUrl ? 'hover:bg-acid/[0.03] cursor-pointer' : ''}`}>
         <div className="flex flex-col gap-3 flex-1">
           <div className="flex items-center gap-4">
             <span className="text-smoke font-mono text-sm">
@@ -84,7 +95,7 @@ const ProjectCard = ({ project, index }: { project: typeof projects[0]; index: n
           </div>
           <motion.h3
             className="font-display text-3xl md:text-5xl lg:text-6xl uppercase transition-colors"
-            animate={{ color: hovered ? "hsl(var(--acid))" : "hsl(var(--foreground))" }}
+            animate={{ color: hovered && projectUrl ? "hsl(var(--acid))" : "hsl(var(--foreground))" }}
             transition={{ duration: 0.3 }}
           >
             {project.title}
@@ -114,20 +125,60 @@ const ProjectCard = ({ project, index }: { project: typeof projects[0]; index: n
             ))}
           </div>
         </div>
-        <motion.div
-          className="mt-6 lg:mt-0 size-14 flex items-center justify-center border border-ghost shrink-0"
-          animate={{
-            borderColor: hovered ? "hsl(var(--acid))" : "hsl(var(--ghost))",
-            rotate: hovered ? 45 : 0,
-          }}
-          transition={{ duration: 0.3 }}
-          style={{ x: arrowX }}
-        >
-          <span className="text-2xl leading-none">→</span>
-        </motion.div>
+        {projectUrl && (
+          <motion.div
+            className="mt-6 lg:mt-0 size-14 flex items-center justify-center border border-ghost shrink-0"
+            animate={{
+              borderColor: hovered ? "hsl(var(--acid))" : "hsl(var(--ghost))",
+              rotate: hovered ? 45 : 0,
+            }}
+            transition={{ duration: 0.3 }}
+            style={{ x: arrowX }}
+          >
+            <span className="text-2xl leading-none">→</span>
+          </motion.div>
+        )}
       </div>
+    </>
+  );
+
+  const motionProps = {
+    className: outerClassName,
+    initial: { opacity: 0, x: -50 },
+    whileInView: { opacity: 1, x: 0 },
+    viewport: { once: true },
+    transition: { delay: index * 0.1, duration: 0.6, ease: [0.16, 1, 0.3, 1] as [number, number, number, number] },
+    onMouseEnter: () => setHovered(true),
+    onMouseLeave: () => {
+      setHovered(false);
+    },
+    onMouseMove: (e: React.MouseEvent) => {
+      const rect = e.currentTarget.getBoundingClientRect();
+      x.set(e.clientX - rect.left); // Update to raw coordinates for spotlight
+      y.set(e.clientY - rect.top);
+    },
+    style: { perspective: 1200 }
+  };
+
+  if (projectUrl) {
+    return (
+      <motion.a
+        href={projectUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        {...motionProps}
+      >
+        {innerContent}
+      </motion.a>
+    );
+  }
+
+  return (
+    <motion.div {...motionProps}>
+      {innerContent}
     </motion.div>
   );
+  
 };
 
 const ProjectsSection = () => {

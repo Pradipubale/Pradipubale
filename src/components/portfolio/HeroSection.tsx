@@ -1,7 +1,46 @@
 import { motion, useMotionValue, useTransform, useSpring } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 
 const roles = ["MERN Stack Developer", "Full Stack Engineer", "React Developer", "Problem Solver"];
+
+const MagneticButton = ({ children, href, className }: { children: React.ReactNode, href: string, className: string }) => {
+  const ref = useRef<HTMLAnchorElement>(null);
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+
+  const springConfig = { damping: 15, stiffness: 150, mass: 0.1 };
+  const springX = useSpring(x, springConfig);
+  const springY = useSpring(y, springConfig);
+
+  const handleMouseMove = (e: React.MouseEvent) => {
+    if (!ref.current) return;
+    const { left, top, width, height } = ref.current.getBoundingClientRect();
+    const centerX = left + width / 2;
+    const centerY = top + height / 2;
+    x.set(e.clientX - centerX);
+    y.set(e.clientY - centerY);
+  };
+
+  const handleMouseLeave = () => {
+    x.set(0);
+    y.set(0);
+  };
+
+  return (
+    <motion.a
+      ref={ref}
+      href={href}
+      className={className}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      style={{ x: springX, y: springY }}
+      whileHover={{ scale: 1.05 }}
+      whileTap={{ scale: 0.95 }}
+    >
+      {children}
+    </motion.a>
+  );
+};
 
 const HeroSection = () => {
   const [roleIndex, setRoleIndex] = useState(0);
@@ -11,6 +50,8 @@ const HeroSection = () => {
   const springY = useSpring(mouseY, { stiffness: 50, damping: 20 });
   const rotateX = useTransform(springY, [-300, 300], [5, -5]);
   const rotateY = useTransform(springX, [-300, 300], [-5, 5]);
+  const bgX = useTransform(springX, [-300, 300], [25, -25]);
+  const bgY = useTransform(springY, [-300, 300], [25, -25]);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -39,15 +80,27 @@ const HeroSection = () => {
 
   return (
     <section
-      className="min-h-screen flex flex-col justify-center relative overflow-hidden"
+      className="min-h-screen flex flex-col justify-center relative overflow-hidden bg-transparent"
       onMouseMove={handleMouseMove}
     >
-      {/* Animated grid background */}
-      <div className="absolute inset-0 opacity-[0.03]">
-        <div className="absolute inset-0" style={{
+      {/* Previous 3D Development Background Layer */}
+      <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none bg-void">
+        <motion.div
+           className="absolute inset-[-5%] w-[110%] h-[110%] mix-blend-screen opacity-20 lg:opacity-40"
+           style={{
+             backgroundImage: "url('/images/hero-bg.png')",
+             backgroundSize: "cover",
+             backgroundPosition: "center",
+             x: bgX,
+             y: bgY
+           }}
+        />
+        {/* Animated grid overlay */}
+        <div className="absolute inset-0 opacity-[0.05]" style={{
           backgroundImage: "linear-gradient(hsl(var(--acid)) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--acid)) 1px, transparent 1px)",
           backgroundSize: "60px 60px"
         }} />
+        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent" />
       </div>
 
       {/* Floating particles */}
@@ -138,11 +191,9 @@ const HeroSection = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 1.5, duration: 0.8 }}
           >
-            <motion.a
+            <MagneticButton
               href="#projects"
-              className="group relative px-8 py-4 bg-acid text-void font-display font-bold text-sm uppercase tracking-wider overflow-hidden"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
+              className="group relative px-8 py-4 bg-acid text-void font-display font-bold text-sm uppercase tracking-wider overflow-hidden block"
             >
               <motion.div
                 className="absolute inset-0 bg-foreground"
@@ -150,13 +201,11 @@ const HeroSection = () => {
                 whileHover={{ x: 0 }}
                 transition={{ duration: 0.3 }}
               />
-              <span className="relative z-10 group-hover:text-void">View Projects</span>
-            </motion.a>
-            <motion.a
+              <span className="relative z-10 group-hover:text-void transition-colors">View Projects</span>
+            </MagneticButton>
+            <MagneticButton
               href="#contact"
-              className="group relative px-8 py-4 border border-ghost text-foreground font-display font-bold text-sm uppercase tracking-wider overflow-hidden"
-              whileHover={{ scale: 1.05, borderColor: "hsl(var(--acid))" }}
-              whileTap={{ scale: 0.95 }}
+              className="group relative px-8 py-4 border border-ghost text-foreground font-display font-bold text-sm uppercase tracking-wider overflow-hidden block"
             >
               <motion.div
                 className="absolute inset-0 bg-acid"
@@ -164,8 +213,20 @@ const HeroSection = () => {
                 whileHover={{ y: 0 }}
                 transition={{ duration: 0.3 }}
               />
-              <span className="relative z-10 group-hover:text-void">Get In Touch</span>
-            </motion.a>
+              <span className="relative z-10 group-hover:text-void transition-colors">Get In Touch</span>
+            </MagneticButton>
+            <MagneticButton
+              href="https://drive.google.com/file/d/1NrqI3qxFoXBls7pIa15408i7iqn2IseK/view?usp=sharing"
+              className="group relative px-8 py-4 border border-ghost text-foreground font-display font-bold text-sm uppercase tracking-wider overflow-hidden block"
+            >
+              <motion.div
+                className="absolute inset-0 bg-acid"
+                initial={{ y: "100%" }}
+                whileHover={{ y: 0 }}
+                transition={{ duration: 0.3 }}
+              />
+              <span className="relative z-10 group-hover:text-void transition-colors">Resume</span>
+            </MagneticButton>
           </motion.div>
 
           {/* Stats bar */}

@@ -111,7 +111,7 @@ const ContactSection = () => {
               <ul className="font-display text-xl uppercase leading-tight space-y-3">
                 <li>
                   <motion.a
-                    href="https://github.com/pradip-ubale"
+                    href="https://github.com/Pradipubale"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="hover:text-acid transition-colors flex items-center gap-2"
@@ -123,7 +123,7 @@ const ContactSection = () => {
                 </li>
                 <li>
                   <motion.a
-                    href="https://linkedin.com/in/pradip-ubale"
+                    href="https://linkedin.com/in/pradip-ubale-409380255"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="hover:text-acid transition-colors flex items-center gap-2"

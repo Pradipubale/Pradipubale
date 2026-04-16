@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import CustomCursor from "@/components/portfolio/CustomCursor";
 import Navbar from "@/components/portfolio/Navbar";
 import HeroSection from "@/components/portfolio/HeroSection";
 import ProjectsSection from "@/components/portfolio/ProjectsSection";
@@ -14,14 +15,18 @@ const Index = () => {
   }, []);
 
   return (
-    <main className="bg-background text-foreground">
-      <Navbar />
-      <HeroSection />
-      <ProjectsSection />
-      <ExperienceSection />
-      <EducationSection />
-      <SkillsSection />
-      <ContactSection />
+    <main className="bg-background text-foreground relative min-h-screen">
+      <CustomCursor />
+      
+      <div className="relative z-10">
+        <Navbar />
+        <HeroSection />
+        <ProjectsSection />
+        <ExperienceSection />
+        <EducationSection />
+        <SkillsSection />
+        <ContactSection />
+      </div>
     </main>
   );
 };

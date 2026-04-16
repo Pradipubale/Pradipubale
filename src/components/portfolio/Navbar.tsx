@@ -38,7 +38,7 @@ const Navbar = () => {
           Pradip<span className="text-acid">.</span>
         </motion.a>
 
-        <div className="hidden md:flex items-center gap-10">
+        <div className="hidden md:flex items-center gap-6">
           {navLinks.map((link, i) => (
             <motion.a
               key={link.label}
@@ -52,6 +52,34 @@ const Navbar = () => {
               {link.label}
             </motion.a>
           ))}
+          <div className="flex items-center gap-3 ml-4 pl-4 border-l border-white/10">
+            <motion.a
+              href="https://drive.google.com/file/d/1NrqI3qxFoXBls7pIa15408i7iqn2IseK/view?usp=sharing"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[10px] items-center gap-2 flex font-black uppercase tracking-[0.2em] text-void bg-acid px-4 py-2 hover:bg-stark transition-colors"
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: navLinks.length * 0.1 }}
+              whileHover={{ y: -2, scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              Resume
+            </motion.a>
+            <motion.a
+              href="https://drive.google.com/file/d/1NrqI3qxFoXBls7pIa15408i7iqn2IseK/view?usp=sharing"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[10px] items-center gap-2 flex font-black uppercase tracking-[0.2em] text-acid border border-acid/30 px-4 py-2 hover:bg-acid hover:text-void transition-colors"
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: navLinks.length * 0.1 + 0.1 }}
+              whileHover={{ y: -2, scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              DL
+            </motion.a>
+          </div>
         </div>
 
         <button
@@ -96,6 +124,30 @@ const Navbar = () => {
                   {link.label}
                 </motion.a>
               ))}
+              <div className="flex gap-4 pt-4 border-t border-ghost mt-2">
+                <motion.a
+                  href="https://drive.google.com/file/d/1NrqI3qxFoXBls7pIa15408i7iqn2IseK/view?usp=sharing"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs uppercase tracking-widest text-void bg-acid px-4 py-3 font-bold text-center flex-1"
+                  initial={{ x: -20, opacity: 0 }}
+                  animate={{ x: 0, opacity: 1 }}
+                  transition={{ delay: navLinks.length * 0.05 }}
+                >
+                  View Resume
+                </motion.a>
+                <motion.a
+                  href="https://drive.google.com/file/d/1NrqI3qxFoXBls7pIa15408i7iqn2IseK/view?usp=sharing"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs uppercase tracking-widest text-acid border border-acid/50 px-4 py-3 font-bold text-center flex-1"
+                  initial={{ x: -20, opacity: 0 }}
+                  animate={{ x: 0, opacity: 1 }}
+                  transition={{ delay: navLinks.length * 0.05 + 0.05 }}
+                >
+                  Download
+                </motion.a>
+              </div>
             </div>
           </motion.div>
         )}
